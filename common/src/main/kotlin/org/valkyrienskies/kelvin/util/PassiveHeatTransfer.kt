@@ -10,7 +10,6 @@ import kotlin.math.expm1
 import kotlin.math.max
 import kotlin.math.min
 
-/** Conservative heat exchange, independent of the edge's gas-flow restrictions. */
 object PassiveHeatTransfer {
     private const val MASS_EPSILON = 1e-9
 
@@ -57,8 +56,7 @@ object PassiveHeatTransfer {
     }
 
     /**
-     * Signed joules from A to B. Exact two-capacity cooling for constant conductance during
-     * this step; a large conductance approaches the weighted equilibrium without crossing it.
+     * Signed joules from A to B.
      */
     fun energyTransfer(
         energyA: Double, capacityA: Double,

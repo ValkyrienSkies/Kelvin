@@ -106,10 +106,7 @@ class KelvinReactionRecipeCategory(private val guiHelper: IGuiHelper) : IRecipeC
         }
     }
 
-    /**
-     * Create's "darker bar", drawn rather than sampled from a sheet: a two pixel border
-     * stippled on a checkerboard, so the outline reads soft instead of as a hard frame.
-     */
+
     private fun drawRequirementBar(guiGraphics: GuiGraphics, left: Int, top: Int) {
         for (y in 0 until BAR_HEIGHT) {
             val onHorizontalEdge = y < BAR_BORDER || y >= BAR_HEIGHT - BAR_BORDER

@@ -7,8 +7,6 @@ import net.minecraft.resources.ResourceLocation
 /**
  * An [IDrawable] backed by a region of a vanilla 256x256 GUI texture sheet, so vanilla widgets can
  * be reused in JEI categories without copying their pixels into Kelvin's own sheet.
- *
- * (1.20.1 has no stitched gui atlas or `blitSprite`, so sprites are addressed by sheet + u/v.)
  */
 class SpriteDrawable(
     private val width: Int,

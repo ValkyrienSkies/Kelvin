@@ -358,9 +358,7 @@ class DuctNetworkServer(
     /**
      * Runs every reaction at every node in [dimensionNodes]. Each reaction runs by the largest
      * amount allowed by both its input gasses and all of its requirements, so a requirement
-     * bounds how far the reaction gets rather than only whether it starts. For example a
-     * reaction inhibited by its own product stops exactly when the product reaches the
-     * inhibiting ratio instead of converting every input in one tick.
+     * bounds how far the reaction gets rather than only whether it starts.
      */
     internal fun processReactions(level: Level, dimensionNodes: Collection<DuctNodePos>, reactions: Collection<GasBaseRecipe>) {
         for (node in dimensionNodes) {
@@ -395,10 +393,7 @@ class DuctNetworkServer(
      * The largest amount in `[0, maxAmount]` of [reaction] that keeps every requirement satisfied
      * after it has run at [node]. `0` means the reaction can't run at all.
      *
-     * Requirements are checked against a preview of the node (see [previewReaction]); nothing is
-     * modified. Assumes requirements are monotone in the amount: once one breaks it stays broken
-     * for any larger amount. Only the endpoints are checked unless the requirements hold now but
-     * not at [maxAmount], in which case the boundary is found by bisection.
+     * Requirements are checked against a preview of the node (see [previewReaction])
      */
     private fun limitByRequirements(level: Level, node: DuctNodePos, reaction: GasBaseRecipe, maxAmount: Double): Double {
         if (reaction.requirements.isEmpty()) return maxAmount
@@ -423,9 +418,7 @@ class DuctNetworkServer(
 
     /**
      * The state [pos] would be in after [reaction] has run [amount] times, without modifying the
-     * node. Temperature and pressure are derived from the resulting masses and energy the same way
-     * the solver does at the end of a step, so `amount == 0` is the node's current state even if
-     * earlier reactions this tick have changed it.
+     * node.
      */
     private fun previewReaction(pos: DuctNodePos, reaction: GasBaseRecipe, amount: Double): DuctNodeState {
         val info = nodeInfo[pos]!!

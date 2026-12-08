@@ -9,9 +9,6 @@ import org.valkyrienskies.kelvin.api.simulation.TransferRequest
 
 /**
  * A duct node with a maximum [radius] and a [flowFraction] of the allowed flow.
- *
- * The restriction is supplied by the node rather than by replacing an incident edge, allowing
- * filtered, one-way, smart, and other specialized edges to retain their behavior.
  */
 open class ValveDuctNode(
     override val pos: DuctNodePos,

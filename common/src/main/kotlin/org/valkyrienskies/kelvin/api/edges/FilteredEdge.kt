@@ -19,10 +19,6 @@ interface FilteredEdge : DuctEdge, IEdgeGasFlowGate {
 
     /**
      * Determines whether this connection's filter is a Whitelist (false) or a Blacklist (true).
-     *
-     * A **Whitelist** means that only the specified gases are allowed to flow through the connection.
-     *
-     * A **Blacklist** means that all gases are allowed to flow through the connection *except* for the specified gases.
      */
     var blacklist: Boolean
 
